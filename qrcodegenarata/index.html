@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>QR Code Generator</h1>
+        
+        <div class="input-section">
+            <div class="url-input">
+                <label for="urlInput">Enter URL:</label>
+                <input type="url" id="urlInput" placeholder="https://example.com">
+                <button onclick="generateQR()">Generate QR</button>
+            </div>
+            
+            <div class="file-import">
+                <label for="fileInput">Import URLs from file:</label>
+                <input type="file" id="fileInput" accept=".txt,.csv" onchange="importUrls()">
+            </div>
+        </div>
+
+        <div class="customization">
+            <h3>Customize Design</h3>
+            <div class="controls">
+                <div class="control-group">
+                    <label for="size">Size:</label>
+                    <input type="range" id="size" min="100" max="500" value="200" onchange="updateQR()">
+                    <span id="sizeValue">200px</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="fgColor">Foreground Color:</label>
+                    <input type="color" id="fgColor" value="#000000" onchange="updateQR()">
+                </div>
+                
+                <div class="control-group">
+                    <label for="bgColor">Background Color:</label>
+                    <input type="color" id="bgColor" value="#ffffff" onchange="updateQR()">
+                </div>
+                
+                <div class="control-group">
+                    <label for="errorLevel">Error Correction:</label>
+                    <select id="errorLevel" onchange="updateQR()">
+                        <option value="L">Low</option>
+                        <option value="M" selected>Medium</option>
+                        <option value="Q">Quartile</option>
+                        <option value="H">High</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="dotStyle">Dot Style:</label>
+                    <select id="dotStyle" onchange="updateQR()">
+                        <option value="square">Square</option>
+                        <option value="circle">Circle</option>
+                        <option value="diamond">Diamond</option>
+                        <option value="heart">Heart</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="cornerStyle">Corner Style:</label>
+                    <select id="cornerStyle" onchange="updateQR()">
+                        <option value="square" selected>Square (Recommended)</option>
+                        <option value="rounded">Rounded</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="gradientType">Gradient:</label>
+                    <select id="gradientType" onchange="updateQR()">
+                        <option value="none">None</option>
+                        <option value="linear">Linear</option>
+                        <option value="radial">Radial</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="gradientColor2">Gradient Color 2:</label>
+                    <input type="color" id="gradientColor2" value="#ff0000" onchange="updateQR()">
+                </div>
+            </div>
+        </div>
+
+        <div class="output-section">
+            <div class="qr-display">
+                <canvas id="qrCanvas"></canvas>
+            </div>
+            
+            <div class="actions">
+                <button onclick="downloadQR()">Download QR Code</button>
+                <button onclick="downloadAll()">Download All QR Codes</button>
+            </div>
+        </div>
+
+        <div class="url-list">
+            <h3>Imported URLs</h3>
+            <div id="urlsList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
